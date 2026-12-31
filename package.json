@@ -1,7 +1,7 @@
 {
   "name": "dsh-workflow-assistant",
-  "version": "1.0.6",
-  "description": "development-workflow 工作单助手：悬浮胶囊 + 待办（评审/验收门）+ 工作单状态列表 + HTML 查看器；评审/验收通过时由插件勾选工作单对应项并发送确认文案。",
+  "version": "1.1.0",
+  "description": "工作单助手：独立配置助手、提醒胶囊和详情的展示方式，支持悬浮面板与原生右侧栏。",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
@@ -17,7 +17,8 @@
     "README.md",
     "INSTALL.md",
     "CHANGELOG.md"
-  ],  "dsh": {
+  ],
+  "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
@@ -27,9 +28,14 @@
         "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-connection"
       ]
     }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.21.0"
   }
 }

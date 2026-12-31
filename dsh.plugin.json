@@ -1,7 +1,7 @@
 {
   "name": "dsh-workflow-assistant",
   "description": "development-workflow 工作单助手",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "entry": {
     "name": "dsh-workflow-assistant",
     "inject": []

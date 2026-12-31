@@ -10,6 +10,9 @@
 ## 安装（本地路径）
 
 ```sh
+# 本地链接安装前，在插件目录中安装 Host 配置依赖
+npm ci --ignore-scripts
+
 # 在包含 dsh-workflow-assistant 的目录执行（或使用绝对路径）
 dsh plugin --profile desktop add ./dsh-workflow-assistant
 ```
@@ -47,5 +50,5 @@ dsh plugin --profile desktop remove dsh-workflow-assistant
 ## 故障排查
 
 - 查看器 404：Host 半未装载 —— 检查 bundles 列表与 patch 插入行
-- 胶囊不出现：客户端模块未加载 —— 刷新页面；仍无则检查 `dsh.client` manifest 与 `exports["./client"]`
-- 状态不更新：确认 `workorders/` 在会话工作区根目录；点「🔄 更新」或等 1 分钟轮询
+- 胶囊不出现：检查工作区根目录是否有 `workorders/`、设置中的胶囊显示方式。可从原生右栏新标签页打开「工作单」。
+- 状态不更新：点「刷新」或等待 30 秒轮询。设置未加载时确认插件目录安装了依赖并重启 DSH。
