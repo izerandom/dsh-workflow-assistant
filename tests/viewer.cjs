@@ -31,12 +31,21 @@ const state = {hasWorkflow:true, worksheets:[{file,progress:{done:1,total:8}}], 
     await page.evaluate(()=>{
       window.opens=0; window.open=()=>window.opens++;
       window.__ModuleLoader__={load({factory}){
-        factory(()=>React).apply({timer:{interval(){}},effect:f=>f(),slots:{inject:(_,f)=>f(),register({name},render){
+        const client = factory(()=>React);
+        const available = new Set(['sessions','slots','std:timer']);
+        window.missing = client.inject.filter(key=>!available.has(key));
+        if(window.missing.length) return;
+        window.registered = [];
+        client.apply({std:{timer:{interval(fn,ms){window.pollMs=ms}}},effect:f=>f(),slots:{inject:(_,f)=>f(),register({name},render){
+          window.registered.push(name);
           if(name==='shell.overlay') ReactDOM.createRoot(document.querySelector('#root')).render(render({useSessions:()=> 'test'}));
         }}});
       }};
     });
     await page.addScriptTag({path:path.join(root,'lib/client.js')});
+    assert.deepEqual(await page.evaluate(()=>window.missing), [], '客户端依赖了不可用的服务');
+    assert.deepEqual(await page.evaluate(()=>window.registered.sort()), ['conversation.input.dock','shell.overlay']);
+    assert.equal(await page.evaluate(()=>window.pollMs), 30000);
     await page.locator('.wo-capsule').click();
     for(const list of [false,true]){
       if(list){
