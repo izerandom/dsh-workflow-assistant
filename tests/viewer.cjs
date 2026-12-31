@@ -22,7 +22,10 @@ const state = {hasWorkflow:true, worksheets:[{file,progress:{done:1,total:8}}], 
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('https://viewer.test/**',async r=>{
       const u=new URL(r.request().url());
-      if(u.pathname==='/workorders-api') return r.fulfill({json:{ok:true,state}});
+      if(u.pathname==='/workorders-api') {
+        assert.equal(u.searchParams.get('sessionId'), 'test');
+        return r.fulfill({json:{ok:true,state}});
+      }
       const body=u.pathname==='/'?'<button id="conversation">对话</button><div id="root" style="pointer-events:none"></div>':await respond(u.pathname+u.search);
       return r.fulfill({contentType:'text/html; charset=utf-8',body});
     });
@@ -38,7 +41,13 @@ const state = {hasWorkflow:true, worksheets:[{file,progress:{done:1,total:8}}], 
         window.registered = [];
         client.apply({std:{timer:{interval(fn,ms){window.pollMs=ms}}},effect:f=>f(),slots:{inject:(_,f)=>f(),register({name},render){
           window.registered.push(name);
-          if(name==='shell.overlay') ReactDOM.createRoot(document.querySelector('#root')).render(render({useSessions:()=> 'test'}));
+          if(name==='shell.overlay') {
+            const byId = {
+              background: {id:'background', retainedBy:{}},
+              test: {id:'test', retainedBy:{mainView:1}}
+            };
+            ReactDOM.createRoot(document.querySelector('#root')).render(render({useSessions:select=>select({byId})}));
+          }
         }}});
       }};
     });
